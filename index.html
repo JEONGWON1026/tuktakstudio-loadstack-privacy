@@ -9,18 +9,18 @@
 <style>
 :root{--bg:#0B0E14;--card:#151A23;--ink:#F0F3F8;--sub:#9AA4B2;--lime:#C6FF00;--line:#242B38;--tint:#1B2230}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Noto Sans","Segoe UI",Roboto,sans-serif;line-height:1.7;font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Noto Sans JP","Noto Sans TC","Noto Sans","Segoe UI",Roboto,sans-serif;line-height:1.7;font-size:16px}
 header{position:sticky;top:0;background:rgba(11,14,20,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-.bar{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.5px}
 .logo{width:34px;height:34px;border-radius:9px;background:#1B2230;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--lime);font-weight:900;font-size:18px;flex-shrink:0}
-.langs{display:flex;gap:6px;flex-shrink:0}
-.langs button{border:1.5px solid #3A4558;background:transparent;color:var(--ink);font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.langs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+.langs button{border:1.5px solid #3A4558;background:transparent;color:var(--ink);font-weight:700;font-size:13px;padding:6px 11px;border-radius:999px;cursor:pointer}
 .langs button[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:#0B0E14}
 main{max-width:820px;margin:0 auto;padding:28px 20px 60px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 26px}
 article[lang="ko"]{word-break:keep-all;overflow-wrap:break-word}
-article[lang="en"]{overflow-wrap:break-word}
+article[lang="en"],article[lang="ja"],article[lang="zh-TW"],article[lang="vi"],article[lang="es"],article[lang="de"],article[lang="pt"]{overflow-wrap:break-word}
 h1{font-size:28px;line-height:1.3;margin:0 0 6px;letter-spacing:-.5px}
 .meta{color:var(--sub);font-size:14px;margin:0 0 18px;overflow-wrap:break-word}
 .meta code{overflow-wrap:anywhere}
@@ -36,16 +36,43 @@ table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
 th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
 th{background:var(--tint);font-weight:700}
 td:first-child,th:first-child{width:38%}
+td code{white-space:normal;overflow-wrap:anywhere;font-size:.84em}
 footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-size:13px;text-align:center}
+[hidden]{display:none!important}
+@media (max-width:520px){
+  body{font-size:15px}
+  h1{font-size:24px}
+  .card{padding:22px 18px;border-radius:16px}
+  .langs button{font-size:12px;padding:6px 10px}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+  tr{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}
+  tr:last-child{margin-bottom:0}
+  td{border:none;width:100%!important;padding:9px 12px}
+  td:first-child{background:var(--tint);border-bottom:1px solid var(--line);font-weight:700}
+  td code{font-weight:400;font-size:.82em}
+}
 </style>
+<noscript>
+<style>
+article[hidden]{display:block!important;margin-top:28px}
+.langs{display:none!important}
+</style>
+</noscript>
 </head>
 <body>
 <header>
 <div class="bar">
 <div class="brand"><div class="logo">L</div><span>LoadStack</span></div>
-<div class="langs">
-<button type="button" id="btn-ko" aria-pressed="true" onclick="setLang('ko')">한국어</button>
-<button type="button" id="btn-en" aria-pressed="false" onclick="setLang('en')">English</button>
+<div class="langs" role="group" aria-label="Language">
+<button type="button" id="btn-ko" aria-pressed="true" aria-controls="doc-ko" onclick="setLang('ko')">한국어</button>
+<button type="button" id="btn-en" aria-pressed="false" aria-controls="doc-en" onclick="setLang('en')">English</button>
+<button type="button" id="btn-ja" aria-pressed="false" aria-controls="doc-ja" onclick="setLang('ja')">日本語</button>
+<button type="button" id="btn-zh-TW" aria-pressed="false" aria-controls="doc-zh-TW" onclick="setLang('zh-TW')">繁體中文</button>
+<button type="button" id="btn-vi" aria-pressed="false" aria-controls="doc-vi" onclick="setLang('vi')">Tiếng Việt</button>
+<button type="button" id="btn-es" aria-pressed="false" aria-controls="doc-es" onclick="setLang('es')">Español</button>
+<button type="button" id="btn-de" aria-pressed="false" aria-controls="doc-de" onclick="setLang('de')">Deutsch</button>
+<button type="button" id="btn-pt" aria-pressed="false" aria-controls="doc-pt" onclick="setLang('pt')">Português</button>
 </div>
 </div>
 </header>
@@ -54,13 +81,13 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 
 <article lang="ko" id="doc-ko">
 <h1>LoadStack 개인정보처리방침</h1>
-<p class="meta">시행일: 2026년 12월 27일 · 개발자: 툭탁 스튜디오 (TUKTAK STUDIO) · 앱 패키지: <code>com.tuktakstudio.loadstack</code></p>
+<p class="meta">최종 업데이트: 2026년 12월 30일 · 개발자: 툭탁 스튜디오 (TUKTAK STUDIO) · 앱 패키지: <code>com.tuktakstudio.loadstack</code></p>
 <div class="summary">
 <strong>요약</strong>
 <ul>
 <li>LoadStack은 회원가입·로그인이 필요 없고, 개발자는 이용자의 개인정보를 수집하지 않습니다.</li>
-<li>운동 기록, 루틴, 커스텀 종목, 신체 측정 기록은 이용자의 기기 안에만 저장되며 개발자 서버로 전송되지 않습니다.</li>
-<li>광고 SDK와 분석(애널리틱스)·추적 도구를 사용하지 않으며, 인앱 결제 확인·복원 시에만 외부 결제 서비스와 통신합니다.</li>
+<li>운동 기록, 루틴, 커스텀 종목, 신체 측정 기록은 이용자의 기기 안에만 저장되며, 이용자가 직접 내보내거나 백업하지 않는 한 개발자 서버로 전송되지 않습니다. 앱은 오프라인으로 동작합니다.</li>
+<li>광고 SDK와 분석(애널리틱스)·추적 도구를 사용하지 않으며, LoadStack Pro 평생 이용권(1회성 인앱 결제)은 Google Play가 처리합니다.</li>
 </ul>
 </div>
 
@@ -68,8 +95,9 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 <p>본 방침은 툭탁 스튜디오(TUKTAK STUDIO, 이하 “개발자”)가 Google Play를 통해 제공하는 Android 앱 LoadStack(이하 “앱”)에 적용됩니다.</p>
 
 <h2>2. 기기 내(로컬) 저장</h2>
-<p>이용자가 입력한 운동 기록(종목, 세트, 중량, 횟수, 메모 등), 루틴, 커스텀 종목, 신체 측정 기록, 앱 설정은 이용자의 기기 내부 저장소에만 저장됩니다.</p>
+<p>이용자가 입력한 운동 기록(종목, 세트, 중량, 횟수, 메모 등), 루틴, 커스텀 종목, 신체 측정 기록, 앱 설정은 이용자의 기기 내부 저장소에만 저장됩니다. 앱은 오프라인으로 동작하며, 개발자 서버 없이 기기 안에서 운동 데이터를 다룹니다.</p>
 <p>개발자는 이용자 데이터를 저장하거나 처리하는 자체 서버를 운영하지 않습니다. 앱은 계정 생성이나 로그인을 요구하지 않으며, 이름·이메일·전화번호 등 개인정보를 수집하지 않습니다.</p>
+<p>운동 데이터는 이용자가 앱의 내보내기·백업 기능을 직접 실행할 때만 기기 밖으로 전달됩니다. 그 외에는 데이터가 개발자나 제3자 서버로 전송되지 않습니다.</p>
 <p>앱을 삭제하면 기기에 저장된 앱 데이터도 함께 삭제됩니다. 필요한 데이터는 삭제 전에 앱의 JSON 백업 기능으로 보관해 주세요.</p>
 
 <h2>3. 광고 및 추적 없음</h2>
@@ -78,8 +106,9 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 <h2>4. 권한 및 기기 내 처리</h2>
 <table>
 <tr><th>항목</th><th>처리 방식</th></tr>
-<tr><td>알림 및 정확한 알람</td><td>휴식 타이머가 끝났을 때 기기에서 로컬 알림을 보내기 위해서만 사용합니다. 알림은 기기 안에서 예약·표시되며 외부 푸시 서버를 사용하지 않습니다.</td></tr>
-<tr><td>진동</td><td>휴식 타이머 종료 시 진동으로 알리기 위해 사용합니다.</td></tr>
+<tr><td>알림 <code>POST_NOTIFICATIONS</code></td><td>세트 사이 휴식 타이머가 끝났을 때 알리기 위해서만 사용합니다. 알림은 기기 안에서 예약·표시되며 외부 푸시 서버를 사용하지 않습니다.</td></tr>
+<tr><td>정확한 알람 <code>SCHEDULE_EXACT_ALARM</code> · ‘알람 및 리마인더’</td><td>앱이 백그라운드에 있을 때 휴식 타이머 알림이 제시간에 울리도록 하기 위해서만 사용합니다. 이 권한으로 데이터를 수집하거나 전송하지 않습니다.</td></tr>
+<tr><td>진동</td><td>세트 완료 및 조작 시 진동 피드백을 주기 위해 사용합니다.</td></tr>
 <tr><td>파일 선택·공유</td><td>이용자가 직접 백업 파일을 내보내거나 가져올 때, 또는 CSV 파일을 가져올 때 Android 시스템 파일 선택·공유 화면을 통해 이용자가 선택한 파일만 처리합니다.</td></tr>
 <tr><td>결제 및 네트워크</td><td>Google Play 인앱 결제 확인·복원에 필요한 결제 및 기본 네트워크 권한이 결제 라이브러리를 통해 사용됩니다.</td></tr>
 </table>
@@ -103,7 +132,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 <p>모든 운동 데이터는 이용자의 기기에만 보관됩니다. 이용자는 앱 안에서 기록·루틴을 수정·삭제하거나, 앱을 삭제하여 기기 내 데이터를 삭제할 수 있습니다. 개발자가 별도로 보관하는 이용자 데이터는 없습니다.</p>
 
 <h2>10. 방침의 변경</h2>
-<p>본 방침이 변경되는 경우 이 페이지에 변경 내용과 시행일을 게시합니다.</p>
+<p>본 방침이 변경되는 경우 이 페이지에 변경 내용과 최종 업데이트 날짜를 게시합니다.</p>
 
 <h2>11. 문의</h2>
 <p>개인정보처리방침에 관한 문의는 아래로 연락해 주세요.</p>
@@ -115,13 +144,13 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 
 <article lang="en" id="doc-en" hidden>
 <h1>LoadStack Privacy Policy</h1>
-<p class="meta">Effective date: December 27, 2026 · Developer: TUKTAK STUDIO (툭탁 스튜디오) · Package: <code>com.tuktakstudio.loadstack</code></p>
+<p class="meta">Last updated: December 30, 2026 · Developer: TUKTAK STUDIO · Package: <code>com.tuktakstudio.loadstack</code></p>
 <div class="summary">
 <strong>Summary</strong>
 <ul>
 <li>LoadStack requires no sign-up or login, and the developer collects no personal information.</li>
-<li>Workout records, routines, custom exercises, and body measurements are stored only on your device and are never sent to a developer server.</li>
-<li>The app contains no advertising SDKs or analytics/tracking tools and communicates with external billing services only to verify or restore purchases.</li>
+<li>Workout records, routines, custom exercises, and body measurements are stored only on your device and are never sent to a developer server unless you export or back them up yourself. The App works offline.</li>
+<li>The app contains no advertising SDKs or analytics/tracking tools. Google Play handles the LoadStack Pro lifetime one-time purchase.</li>
 </ul>
 </div>
 
@@ -129,8 +158,9 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 <p>This policy applies to the Android app LoadStack (the “App”) provided by TUKTAK STUDIO (the “Developer”) through Google Play.</p>
 
 <h2>2. On-Device Local Storage</h2>
-<p>Workout records (exercises, sets, weight, reps, notes, etc.), routines, custom exercises, body measurements, and app settings you enter are stored only in the App’s local storage on your device.</p>
+<p>Workout records (exercises, sets, weight, reps, notes, etc.), routines, custom exercises, body measurements, and app settings you enter are stored only in the App’s local storage on your device. The App works offline and handles workout data on the device, with no developer server.</p>
 <p>The Developer operates no servers that store or process user data. The App requires no account or login and collects no personal information such as your name, email address, or phone number.</p>
+<p>Workout data leaves your device only when you export or back it up yourself. Otherwise it is not sent to the Developer or any third-party server.</p>
 <p>Uninstalling the App also deletes the app data stored on your device. Export a JSON backup first if you need to keep your data.</p>
 
 <h2>3. No Ads, No Tracking</h2>
@@ -139,8 +169,9 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 <h2>4. Permissions and On-Device Handling</h2>
 <table>
 <tr><th>Item</th><th>How it is handled</th></tr>
-<tr><td>Notifications and exact alarms</td><td>Used only to show a local notification on your device when a rest timer ends. Notifications are scheduled and shown on the device without any external push server.</td></tr>
-<tr><td>Vibration</td><td>Used to vibrate when a rest timer ends.</td></tr>
+<tr><td>Notifications <code>POST_NOTIFICATIONS</code></td><td>Used only to alert you when the rest timer between sets ends. Notifications are scheduled and shown on the device without any external push server.</td></tr>
+<tr><td>Exact alarms <code>SCHEDULE_EXACT_ALARM</code> · Alarms &amp; reminders</td><td>Used only so the rest-timer alert fires on time while the App is in the background. No data is collected or sent through this permission.</td></tr>
+<tr><td>Vibration</td><td>Used for haptic feedback when a set is completed and when you use controls.</td></tr>
 <tr><td>File picking and sharing</td><td>Only when you export or import a backup, or import a CSV file, the App handles the file you choose through the Android system file picker or share sheet.</td></tr>
 <tr><td>Billing and network</td><td>The billing and basic network permissions required to verify and restore Google Play in-app purchases are used through the billing library.</td></tr>
 </table>
@@ -164,13 +195,391 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 <p>All workout data stays on your device. You can edit or delete records and routines within the App, or uninstall the App to remove its local data. The Developer holds no separate copy of your data.</p>
 
 <h2>10. Changes to This Policy</h2>
-<p>If this policy changes, the updated text and effective date will be posted on this page.</p>
+<p>If this policy changes, the updated text and last-updated date will be posted on this page.</p>
 
 <h2>11. Contact</h2>
 <p>For questions about this privacy policy, please contact:</p>
 <ul>
-<li>Developer: TUKTAK STUDIO (툭탁 스튜디오)</li>
+<li>Developer: TUKTAK STUDIO</li>
 <li>Email: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+</ul>
+</article>
+
+<article lang="ja" id="doc-ja" hidden>
+<h1>LoadStack プライバシーポリシー</h1>
+<p class="meta">最終更新日: 2026年12月30日 · 開発者: TUKTAK STUDIO · パッケージ: <code>com.tuktakstudio.loadstack</code></p>
+<div class="summary">
+<strong>概要</strong>
+<ul>
+<li>LoadStackは会員登録やログインが不要で、開発者は利用者の個人情報を収集しません。</li>
+<li>トレーニング記録、ルーティン、カスタム種目、身体測定の記録は端末内にのみ保存されます。利用者が自らエクスポートまたはバックアップしない限り、開発者のサーバーには送信されません。アプリはオフラインで動作します。</li>
+<li>広告SDKや分析・トラッキングツールは使用しません。LoadStack Proの生涯利用（買い切り）はGoogle Playが処理します。</li>
+</ul>
+</div>
+
+<h2>1. 適用範囲</h2>
+<p>本ポリシーは、TUKTAK STUDIO（以下「開発者」）がGoogle Playを通じて提供するAndroidアプリLoadStack（以下「アプリ」）に適用されます。</p>
+
+<h2>2. 端末内（ローカル）保存</h2>
+<p>利用者が入力したトレーニング記録（種目、セット、重量、回数、メモなど）、ルーティン、カスタム種目、身体測定の記録、アプリ設定は、利用者の端末内ストレージにのみ保存されます。アプリはオフラインで動作し、開発者のサーバーなしで端末内のトレーニングデータを扱います。</p>
+<p>開発者は利用者データを保存または処理する独自サーバーを運用していません。アプリはアカウント作成やログインを求めず、氏名・メールアドレス・電話番号などの個人情報を収集しません。</p>
+<p>トレーニングデータが端末の外に出るのは、利用者がアプリのエクスポートまたはバックアップ機能を自ら実行した場合のみです。それ以外では、開発者や第三者のサーバーへ送信されません。</p>
+<p>アプリを削除すると、端末に保存されたアプリデータも削除されます。必要なデータは削除前にアプリのJSONバックアップ機能で保管してください。</p>
+
+<h2>3. 広告およびトラッキングなし</h2>
+<p>アプリに広告SDKは含まれておらず、利用状況の分析（アナリティクス）やトラッキングツールも使用しません。</p>
+
+<h2>4. 権限および端末内での処理</h2>
+<table>
+<tr><th>項目</th><th>処理方法</th></tr>
+<tr><td>通知 <code>POST_NOTIFICATIONS</code></td><td>セット間の休憩タイマーが終了したことを知らせるためだけに使用します。通知は端末内で予約・表示され、外部のプッシュサーバーは使用しません。</td></tr>
+<tr><td>正確なアラーム <code>SCHEDULE_EXACT_ALARM</code> · 「アラームとリマインダー」</td><td>アプリがバックグラウンドにあるとき、休憩タイマーの通知が予定どおりに鳴るようにするためだけに使用します。この権限によってデータを収集したり送信したりすることはありません。</td></tr>
+<tr><td>バイブレーション</td><td>セット完了時および操作時の触覚フィードバックに使用します。</td></tr>
+<tr><td>ファイルの選択・共有</td><td>利用者が自らバックアップファイルを書き出しまたは読み込むとき、あるいはCSVファイルを読み込むときに限り、Androidのシステムファイル選択画面または共有画面で利用者が選んだファイルのみを処理します。</td></tr>
+<tr><td>決済およびネットワーク</td><td>Google Playのアプリ内購入の確認・復元に必要な決済および基本的なネットワーク権限が、決済ライブラリを通じて使用されます。</td></tr>
+</table>
+
+<h2>5. バックアップ・復元およびエクスポート・インポート</h2>
+<p>JSONバックアップ・復元、Excel（.xlsx）の書き出し、他のトレーニング記録アプリからのCSV読み込みは、利用者が自ら実行した場合にのみ動作します。</p>
+<p>生成されたファイルは、Androidの共有画面またはファイル保存機能を通じて、利用者が選んだ場所またはアプリにのみ渡され、その後の保管・送信は利用者が管理します。バックアップやCSVファイルを読み込むときも、ファイルは端末内でのみ読み取られます。</p>
+
+<h2>6. アプリ内購入（Google Play 決済）</h2>
+<p>LoadStack Proの生涯利用は買い切りのアプリ内購入であり、定期購入ではありません。無料体験は提供しません。</p>
+<p>決済はGoogle Playの決済システムのみを通じて処理され、開発者は支払いカード情報や決済アカウント情報を収集・保管しません。</p>
+<p>アプリは購入の確認と購入の復元のために決済サービスと通信します。この過程で、購入状態の確認に必要な購入情報と、アプリのインストール単位の匿名識別子が、決済サービス提供者（Google Playおよび購入管理サービス）によって処理される場合があります。トレーニング記録など利用者が入力したデータは、この過程に含まれません。Google Playがアプリの配信・決済の過程で処理する情報には、<a href="https://policies.google.com/privacy" rel="noopener">Google プライバシーポリシー</a>が適用されます。</p>
+
+<h2>7. Google Play のデータ セーフティ</h2>
+<p>開発者はアプリを通じて利用者のトレーニング記録や個人情報を収集せず、第三者と共有しません。購入確認のために処理される可能性のある購入履歴情報は、Google Playのデータ セーフティ申告基準に従い、ストアのデータ セーフティ項目に記載します。利用者が自らバックアップファイルを他のアプリと共有することは、利用者の選択による送信です。</p>
+
+<h2>8. 子どものプライバシー</h2>
+<p>アプリは子どもを対象としておらず、誰からも個人情報を収集しないため、子どもの個人情報も収集しません。</p>
+
+<h2>9. データの保管および削除</h2>
+<p>すべてのトレーニングデータは利用者の端末にのみ保管されます。利用者はアプリ内で記録やルーティンを編集・削除するか、アプリを削除して端末内のデータを削除できます。開発者が別途保管する利用者データはありません。</p>
+
+<h2>10. ポリシーの変更</h2>
+<p>本ポリシーを変更する場合は、このページに変更内容と最終更新日を掲載します。</p>
+
+<h2>11. お問い合わせ</h2>
+<p>プライバシーポリシーに関するお問い合わせは、以下までご連絡ください。</p>
+<ul>
+<li>開発者: TUKTAK STUDIO</li>
+<li>メール: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+</ul>
+</article>
+
+<article lang="zh-TW" id="doc-zh-TW" hidden>
+<h1>LoadStack 隱私權政策</h1>
+<p class="meta">最後更新日期：2026年12月30日 · 開發者：TUKTAK STUDIO · 套件名稱：<code>com.tuktakstudio.loadstack</code></p>
+<div class="summary">
+<strong>摘要</strong>
+<ul>
+<li>LoadStack 不需要註冊或登入，開發者不會收集使用者的個人資料。</li>
+<li>運動紀錄、課表、自訂動作與身體測量紀錄只儲存在您的裝置上。除非您自行匯出或備份，否則不會傳送到開發者伺服器。本應用程式可離線運作。</li>
+<li>本應用程式不含廣告 SDK，也不使用分析或追蹤工具。LoadStack Pro 終身使用權（一次性應用程式內購買）由 Google Play 處理。</li>
+</ul>
+</div>
+
+<h2>1. 適用範圍</h2>
+<p>本政策適用於 TUKTAK STUDIO（以下稱「開發者」）透過 Google Play 提供的 Android 應用程式 LoadStack（以下稱「本應用程式」）。</p>
+
+<h2>2. 裝置內（本機）儲存</h2>
+<p>您輸入的運動紀錄（動作、組數、重量、次數、備註等）、課表、自訂動作、身體測量紀錄與應用程式設定，只儲存在您裝置上的本機儲存空間。本應用程式可離線運作，並在沒有開發者伺服器的情況下於裝置內處理運動資料。</p>
+<p>開發者沒有儲存或處理使用者資料的自有伺服器。本應用程式不要求建立帳戶或登入，也不收集姓名、電子郵件地址或電話號碼等個人資料。</p>
+<p>運動資料只有在您自行執行匯出或備份時才會離開裝置。除此之外，資料不會傳送到開發者或任何第三方伺服器。</p>
+<p>解除安裝本應用程式時，儲存在裝置上的應用程式資料也會一併刪除。若需保留資料，請先使用應用程式的 JSON 備份功能。</p>
+
+<h2>3. 無廣告、無追蹤</h2>
+<p>本應用程式不含廣告 SDK，也不使用使用行為分析或追蹤工具。</p>
+
+<h2>4. 權限與裝置內處理</h2>
+<table>
+<tr><th>項目</th><th>處理方式</th></tr>
+<tr><td>通知 <code>POST_NOTIFICATIONS</code></td><td>僅用於在組間休息計時結束時發出提醒。通知在裝置內排程與顯示，不使用外部推播伺服器。</td></tr>
+<tr><td>精確鬧鐘 <code>SCHEDULE_EXACT_ALARM</code> · 「鬧鐘和提醒」</td><td>僅用於在應用程式處於背景時，讓休息計時提醒準時發出。此權限不會收集或傳送任何資料。</td></tr>
+<tr><td>震動</td><td>用於完成一組動作以及操作控制項時的觸覺回饋。</td></tr>
+<tr><td>檔案選擇與分享</td><td>僅在您自行匯出或匯入備份，或匯入 CSV 檔案時，透過 Android 系統檔案選擇或分享畫面處理您選擇的檔案。</td></tr>
+<tr><td>付款與網路</td><td>確認與還原 Google Play 應用程式內購買所需的付款與基本網路權限，會透過付款程式庫使用。</td></tr>
+</table>
+
+<h2>5. 備份、還原與匯出、匯入</h2>
+<p>JSON 備份／還原、Excel（.xlsx）匯出，以及從其他運動紀錄應用程式匯入 CSV，都只會在您自行啟動時執行。</p>
+<p>產生的檔案只會透過 Android 分享畫面或檔案儲存功能，傳送到您選擇的位置或應用程式，之後如何保存或傳送由您自行管理。匯入備份或 CSV 檔案時，檔案也只會在裝置內讀取。</p>
+
+<h2>6. 應用程式內購買（Google Play 付款）</h2>
+<p>LoadStack Pro 終身使用權是一次性應用程式內購買商品，不是訂閱。不提供免費試用。</p>
+<p>付款僅透過 Google Play 付款系統處理，開發者不會收集或保存您的付款卡或付款帳戶資料。</p>
+<p>本應用程式會與付款服務通訊，以確認與還原購買。在此過程中，確認購買狀態所需的購買資訊，以及以應用程式安裝為單位的匿名識別碼，可能由付款服務提供者（Google Play 與購買管理服務）處理。運動紀錄等您輸入的資料不包含在此過程中。Google Play 在應用程式發行與付款過程中處理的資訊，適用 <a href="https://policies.google.com/privacy" rel="noopener">Google 隱私權政策</a>。</p>
+
+<h2>7. Google Play 資料安全性</h2>
+<p>開發者不會透過本應用程式收集您的運動紀錄或個人資料，也不會與第三方分享。為確認購買而可能處理的購買紀錄資訊，會依 Google Play 資料安全性申報規則，記載於商店的資料安全性項目。若您自行將備份檔案分享給其他應用程式，該傳送是依您的選擇進行。</p>
+
+<h2>8. 兒童隱私</h2>
+<p>本應用程式並非以兒童為對象。由於不會向任何人收集個人資料，因此也不會收集兒童的個人資料。</p>
+
+<h2>9. 資料保存與刪除</h2>
+<p>所有運動資料只保存在您的裝置上。您可以在應用程式內修改或刪除紀錄與課表，或解除安裝應用程式以刪除裝置內資料。開發者沒有另行保存的使用者資料。</p>
+
+<h2>10. 政策變更</h2>
+<p>若本政策變更，將在此頁面公布變更內容與最後更新日期。</p>
+
+<h2>11. 聯絡方式</h2>
+<p>如對本隱私權政策有任何疑問，請透過以下方式聯絡。</p>
+<ul>
+<li>開發者：TUKTAK STUDIO</li>
+<li>電子郵件：<a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+</ul>
+</article>
+
+<article lang="vi" id="doc-vi" hidden>
+<h1>Chính sách quyền riêng tư của LoadStack</h1>
+<p class="meta">Cập nhật lần cuối: 30 tháng 12 năm 2026 · Nhà phát triển: TUKTAK STUDIO · Gói ứng dụng: <code>com.tuktakstudio.loadstack</code></p>
+<div class="summary">
+<strong>Tóm tắt</strong>
+<ul>
+<li>LoadStack không yêu cầu đăng ký hay đăng nhập, và nhà phát triển không thu thập thông tin cá nhân của bạn.</li>
+<li>Nhật ký tập luyện, giáo án, bài tập tùy chỉnh và số đo cơ thể chỉ được lưu trên thiết bị của bạn. Dữ liệu không được gửi tới máy chủ của nhà phát triển trừ khi bạn tự xuất hoặc sao lưu. Ứng dụng hoạt động ngoại tuyến.</li>
+<li>Ứng dụng không chứa SDK quảng cáo hay công cụ phân tích/theo dõi. Google Play xử lý giao dịch mua một lần quyền dùng trọn đời LoadStack Pro.</li>
+</ul>
+</div>
+
+<h2>1. Phạm vi áp dụng</h2>
+<p>Chính sách này áp dụng cho ứng dụng Android LoadStack (“Ứng dụng”) do TUKTAK STUDIO (“Nhà phát triển”) cung cấp qua Google Play.</p>
+
+<h2>2. Lưu trữ trên thiết bị</h2>
+<p>Nhật ký tập luyện (bài tập, hiệp, mức tạ, số lần, ghi chú, v.v.), giáo án, bài tập tùy chỉnh, số đo cơ thể và cài đặt ứng dụng mà bạn nhập chỉ được lưu trong bộ nhớ cục bộ của Ứng dụng trên thiết bị. Ứng dụng hoạt động ngoại tuyến và xử lý dữ liệu tập luyện trên thiết bị, không dùng máy chủ của nhà phát triển.</p>
+<p>Nhà phát triển không vận hành máy chủ lưu trữ hoặc xử lý dữ liệu người dùng. Ứng dụng không yêu cầu tạo tài khoản hay đăng nhập, và không thu thập thông tin cá nhân như họ tên, địa chỉ email hay số điện thoại.</p>
+<p>Dữ liệu tập luyện chỉ rời khỏi thiết bị khi bạn tự xuất hoặc sao lưu. Ngoài trường hợp đó, dữ liệu không được gửi tới máy chủ của nhà phát triển hay bên thứ ba.</p>
+<p>Gỡ Ứng dụng cũng xóa dữ liệu ứng dụng đã lưu trên thiết bị. Nếu cần giữ dữ liệu, hãy xuất bản sao lưu JSON trước.</p>
+
+<h2>3. Không quảng cáo, không theo dõi</h2>
+<p>Ứng dụng không chứa SDK quảng cáo và không dùng công cụ phân tích hay theo dõi.</p>
+
+<h2>4. Quyền truy cập và xử lý trên thiết bị</h2>
+<table>
+<tr><th>Hạng mục</th><th>Cách xử lý</th></tr>
+<tr><td>Thông báo <code>POST_NOTIFICATIONS</code></td><td>Chỉ dùng để báo khi đồng hồ nghỉ giữa các hiệp kết thúc. Thông báo được lên lịch và hiển thị trên thiết bị, không dùng máy chủ đẩy bên ngoài.</td></tr>
+<tr><td>Báo thức chính xác <code>SCHEDULE_EXACT_ALARM</code> · Báo thức và lời nhắc</td><td>Chỉ dùng để thông báo hết giờ nghỉ phát đúng lúc khi Ứng dụng đang chạy nền. Quyền này không thu thập hay gửi bất kỳ dữ liệu nào.</td></tr>
+<tr><td>Rung</td><td>Dùng để phản hồi rung khi hoàn thành một hiệp và khi bạn thao tác các điều khiển.</td></tr>
+<tr><td>Chọn và chia sẻ tệp</td><td>Chỉ khi bạn xuất hoặc nhập bản sao lưu, hoặc nhập tệp CSV, Ứng dụng mới xử lý tệp bạn chọn qua trình chọn tệp hoặc bảng chia sẻ của hệ thống Android.</td></tr>
+<tr><td>Thanh toán và mạng</td><td>Quyền thanh toán và mạng cơ bản cần để xác minh và khôi phục giao dịch mua trong ứng dụng trên Google Play được dùng thông qua thư viện thanh toán.</td></tr>
+</table>
+
+<h2>5. Sao lưu, khôi phục, xuất và nhập</h2>
+<p>Sao lưu/khôi phục JSON, xuất Excel (.xlsx) và nhập CSV từ ứng dụng nhật ký tập khác chỉ chạy khi bạn tự khởi động.</p>
+<p>Tệp được tạo chỉ được chuyển tới vị trí hoặc ứng dụng bạn chọn qua bảng chia sẻ Android hoặc trình lưu tệp, và bạn tự quản lý việc lưu trữ hay gửi đi sau đó. Khi nhập bản sao lưu hoặc tệp CSV, tệp chỉ được đọc trên thiết bị của bạn.</p>
+
+<h2>6. Mua trong ứng dụng (Google Play Billing)</h2>
+<p>Quyền dùng trọn đời LoadStack Pro là giao dịch mua trong ứng dụng một lần, không phải gói đăng ký. Không có dùng thử miễn phí.</p>
+<p>Thanh toán chỉ được xử lý qua hệ thống thanh toán của Google Play, và Nhà phát triển không thu thập hay lưu thông tin thẻ hoặc tài khoản thanh toán của bạn.</p>
+<p>Ứng dụng liên lạc với dịch vụ thanh toán để xác minh và khôi phục giao dịch mua. Trong quá trình này, thông tin mua hàng và mã định danh ẩn danh theo lần cài đặt ứng dụng cần để xác nhận trạng thái mua có thể được nhà cung cấp dịch vụ thanh toán (Google Play và dịch vụ quản lý giao dịch mua) xử lý. Nhật ký tập luyện và dữ liệu khác bạn nhập không nằm trong quá trình này. Thông tin do Google Play xử lý khi phân phối ứng dụng và thanh toán tuân theo <a href="https://policies.google.com/privacy" rel="noopener">Chính sách quyền riêng tư của Google</a>.</p>
+
+<h2>7. An toàn dữ liệu trên Google Play</h2>
+<p>Nhà phát triển không thu thập nhật ký tập luyện hay thông tin cá nhân của bạn qua Ứng dụng và không chia sẻ với bên thứ ba. Thông tin lịch sử mua hàng có thể được xử lý để xác minh giao dịch sẽ được khai báo trong mục An toàn dữ liệu của cửa hàng theo quy định An toàn dữ liệu của Google Play. Nếu bạn chọn chia sẻ tệp sao lưu với ứng dụng khác, việc chuyển đó diễn ra theo quyết định của bạn.</p>
+
+<h2>8. Quyền riêng tư của trẻ em</h2>
+<p>Ứng dụng không hướng tới trẻ em. Vì không thu thập thông tin cá nhân từ bất kỳ ai, Ứng dụng cũng không thu thập thông tin cá nhân của trẻ em.</p>
+
+<h2>9. Lưu giữ và xóa dữ liệu</h2>
+<p>Mọi dữ liệu tập luyện chỉ nằm trên thiết bị của bạn. Bạn có thể sửa hoặc xóa nhật ký và giáo án trong Ứng dụng, hoặc gỡ Ứng dụng để xóa dữ liệu cục bộ. Nhà phát triển không giữ bản sao riêng dữ liệu của bạn.</p>
+
+<h2>10. Thay đổi chính sách</h2>
+<p>Nếu chính sách này thay đổi, nội dung cập nhật và ngày cập nhật lần cuối sẽ được đăng trên trang này.</p>
+
+<h2>11. Liên hệ</h2>
+<p>Nếu có câu hỏi về chính sách quyền riêng tư này, vui lòng liên hệ:</p>
+<ul>
+<li>Nhà phát triển: TUKTAK STUDIO</li>
+<li>Email: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+</ul>
+</article>
+
+<article lang="es" id="doc-es" hidden>
+<h1>Política de privacidad de LoadStack</h1>
+<p class="meta">Última actualización: 30 de diciembre de 2026 · Desarrollador: TUKTAK STUDIO · Paquete: <code>com.tuktakstudio.loadstack</code></p>
+<div class="summary">
+<strong>Resumen</strong>
+<ul>
+<li>LoadStack no requiere registro ni inicio de sesión, y el desarrollador no recopila información personal.</li>
+<li>Los registros de entrenamiento, las rutinas, los ejercicios personalizados y las medidas corporales se guardan solo en tu dispositivo. No se envían a un servidor del desarrollador salvo que tú mismo los exportes o hagas una copia de seguridad. La aplicación funciona sin conexión.</li>
+<li>La aplicación no incluye SDK de publicidad ni herramientas de análisis o seguimiento. Google Play gestiona la compra única de por vida de LoadStack Pro.</li>
+</ul>
+</div>
+
+<h2>1. Ámbito</h2>
+<p>Esta política se aplica a la aplicación Android LoadStack (la “Aplicación”) que TUKTAK STUDIO (el “Desarrollador”) ofrece a través de Google Play.</p>
+
+<h2>2. Almacenamiento local en el dispositivo</h2>
+<p>Los registros de entrenamiento (ejercicios, series, peso, repeticiones, notas, etc.), las rutinas, los ejercicios personalizados, las medidas corporales y los ajustes de la aplicación que introduces se guardan solo en el almacenamiento local de la Aplicación en tu dispositivo. La Aplicación funciona sin conexión y trata los datos de entrenamiento en el dispositivo, sin un servidor del desarrollador.</p>
+<p>El Desarrollador no opera servidores que almacenen o procesen datos de usuarios. La Aplicación no exige crear una cuenta ni iniciar sesión, y no recopila información personal como tu nombre, correo electrónico o número de teléfono.</p>
+<p>Los datos de entrenamiento solo salen del dispositivo cuando tú mismo los exportas o haces una copia de seguridad. En cualquier otro caso, no se envían al Desarrollador ni a servidores de terceros.</p>
+<p>Al desinstalar la Aplicación también se eliminan los datos guardados en el dispositivo. Si necesitas conservarlos, exporta antes una copia de seguridad JSON.</p>
+
+<h2>3. Sin anuncios ni seguimiento</h2>
+<p>La Aplicación no incluye SDK de publicidad y no usa herramientas de análisis ni de seguimiento.</p>
+
+<h2>4. Permisos y tratamiento en el dispositivo</h2>
+<table>
+<tr><th>Elemento</th><th>Cómo se trata</th></tr>
+<tr><td>Notificaciones <code>POST_NOTIFICATIONS</code></td><td>Se usan solo para avisarte cuando termina el temporizador de descanso entre series. Las notificaciones se programan y se muestran en el dispositivo, sin ningún servidor de notificaciones push externo.</td></tr>
+<tr><td>Alarmas exactas <code>SCHEDULE_EXACT_ALARM</code> · Alarmas y recordatorios</td><td>Se usan solo para que el aviso del temporizador de descanso suene a tiempo mientras la Aplicación está en segundo plano. Este permiso no recopila ni envía ningún dato.</td></tr>
+<tr><td>Vibración</td><td>Se usa para la respuesta háptica al completar una serie y al usar los controles.</td></tr>
+<tr><td>Selección y uso compartido de archivos</td><td>Solo cuando exportas o importas una copia de seguridad, o importas un archivo CSV, la Aplicación trata el archivo que eliges mediante el selector de archivos o la hoja de uso compartido del sistema Android.</td></tr>
+<tr><td>Pagos y red</td><td>Los permisos de facturación y de red básicos necesarios para verificar y restaurar las compras en la aplicación de Google Play se usan a través de la biblioteca de facturación.</td></tr>
+</table>
+
+<h2>5. Copia de seguridad, restauración, exportación e importación</h2>
+<p>La copia de seguridad y restauración JSON, la exportación a Excel (.xlsx) y la importación de CSV desde otras aplicaciones de registro de entrenamiento solo se ejecutan cuando tú las inicias.</p>
+<p>Los archivos generados se entregan solo a la ubicación o aplicación que elijas mediante la hoja de uso compartido de Android o el guardado de archivos, y tú decides cómo se almacenan o envían después. Al importar una copia de seguridad o un archivo CSV, el archivo se lee solo en tu dispositivo.</p>
+
+<h2>6. Compras en la aplicación (Google Play Billing)</h2>
+<p>El desbloqueo de por vida de LoadStack Pro es una compra única en la aplicación, no una suscripción. No se ofrece prueba gratuita.</p>
+<p>Los pagos se procesan exclusivamente a través de Google Play Billing, y el Desarrollador no recopila ni guarda los datos de tu tarjeta ni de tu cuenta de facturación.</p>
+<p>La Aplicación se comunica con los servicios de facturación para verificar y restaurar las compras. En ese proceso, la información de compra y un identificador anónimo por instalación de la aplicación, necesarios para confirmar el estado de la compra, pueden ser tratados por los proveedores del servicio de facturación (Google Play y el servicio de gestión de compras). Los registros de entrenamiento y otros datos que introduces no forman parte de este proceso. La información que Google Play trata durante la distribución de la aplicación y los pagos se rige por la <a href="https://policies.google.com/privacy" rel="noopener">Política de Privacidad de Google</a>.</p>
+
+<h2>7. Seguridad de los datos en Google Play</h2>
+<p>El Desarrollador no recopila tus registros de entrenamiento ni tu información personal a través de la Aplicación, ni los comparte con terceros. La información del historial de compras que pueda tratarse para verificar las compras se declarará en la sección Seguridad de los datos de la tienda, conforme a las normas de Google Play. Si decides compartir un archivo de copia de seguridad con otra aplicación, esa transferencia ocurre por tu propia decisión.</p>
+
+<h2>8. Privacidad de los menores</h2>
+<p>La Aplicación no está dirigida a menores. Como no recopila información personal de nadie, tampoco recopila información personal de menores.</p>
+
+<h2>9. Conservación y eliminación de datos</h2>
+<p>Todos los datos de entrenamiento permanecen en tu dispositivo. Puedes editar o eliminar registros y rutinas dentro de la Aplicación, o desinstalarla para borrar sus datos locales. El Desarrollador no conserva una copia aparte de tus datos.</p>
+
+<h2>10. Cambios en esta política</h2>
+<p>Si esta política cambia, el texto actualizado y la fecha de última actualización se publicarán en esta página.</p>
+
+<h2>11. Contacto</h2>
+<p>Si tienes preguntas sobre esta política de privacidad, contacta con:</p>
+<ul>
+<li>Desarrollador: TUKTAK STUDIO</li>
+<li>Correo: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+</ul>
+</article>
+
+<article lang="de" id="doc-de" hidden>
+<h1>Datenschutzerklärung für LoadStack</h1>
+<p class="meta">Zuletzt aktualisiert: 30. Dezember 2026 · Entwickler: TUKTAK STUDIO · Paket: <code>com.tuktakstudio.loadstack</code></p>
+<div class="summary">
+<strong>Kurzfassung</strong>
+<ul>
+<li>LoadStack erfordert keine Registrierung und keine Anmeldung, und der Entwickler erhebt keine personenbezogenen Daten.</li>
+<li>Trainingsprotokolle, Routinen, eigene Übungen und Körpermaße werden nur auf Ihrem Gerät gespeichert. Sie werden nicht an einen Server des Entwicklers gesendet, außer Sie exportieren oder sichern sie selbst. Die App funktioniert offline.</li>
+<li>Die App enthält keine Werbe-SDKs und keine Analyse- oder Tracking-Tools. Google Play wickelt den einmaligen Kauf der lebenslangen LoadStack-Pro-Freischaltung ab.</li>
+</ul>
+</div>
+
+<h2>1. Geltungsbereich</h2>
+<p>Diese Erklärung gilt für die Android-App LoadStack (die „App“), die TUKTAK STUDIO (der „Entwickler“) über Google Play bereitstellt.</p>
+
+<h2>2. Lokale Speicherung auf dem Gerät</h2>
+<p>Trainingsprotokolle (Übungen, Sätze, Gewicht, Wiederholungen, Notizen usw.), Routinen, eigene Übungen, Körpermaße und App-Einstellungen, die Sie eingeben, werden nur im lokalen Speicher der App auf Ihrem Gerät gespeichert. Die App funktioniert offline und verarbeitet Trainingsdaten auf dem Gerät, ohne einen Server des Entwicklers.</p>
+<p>Der Entwickler betreibt keine Server, die Nutzerdaten speichern oder verarbeiten. Die App verlangt kein Konto und keine Anmeldung und erhebt keine personenbezogenen Daten wie Name, E-Mail-Adresse oder Telefonnummer.</p>
+<p>Trainingsdaten verlassen Ihr Gerät nur, wenn Sie sie selbst exportieren oder sichern. Andernfalls werden sie weder an den Entwickler noch an Server Dritter gesendet.</p>
+<p>Wenn Sie die App deinstallieren, werden auch die auf dem Gerät gespeicherten App-Daten gelöscht. Exportieren Sie zuvor ein JSON-Backup, wenn Sie Ihre Daten behalten möchten.</p>
+
+<h2>3. Keine Werbung, kein Tracking</h2>
+<p>Die App enthält keine Werbe-SDKs und verwendet keine Analyse- oder Tracking-Tools.</p>
+
+<h2>4. Berechtigungen und Verarbeitung auf dem Gerät</h2>
+<table>
+<tr><th>Punkt</th><th>Verarbeitung</th></tr>
+<tr><td>Benachrichtigungen <code>POST_NOTIFICATIONS</code></td><td>Werden nur verwendet, um Sie zu benachrichtigen, wenn der Pausentimer zwischen den Sätzen endet. Benachrichtigungen werden auf dem Gerät geplant und angezeigt, ohne einen externen Push-Server.</td></tr>
+<tr><td>Genaue Alarme <code>SCHEDULE_EXACT_ALARM</code> · Alarme &amp; Erinnerungen</td><td>Werden nur verwendet, damit der Hinweis des Pausentimers pünktlich ausgelöst wird, während die App im Hintergrund läuft. Über diese Berechtigung werden keine Daten erhoben oder gesendet.</td></tr>
+<tr><td>Vibration</td><td>Wird für haptisches Feedback verwendet, wenn ein Satz abgeschlossen ist und wenn Sie Bedienelemente nutzen.</td></tr>
+<tr><td>Dateiauswahl und Teilen</td><td>Nur wenn Sie ein Backup exportieren oder importieren oder eine CSV-Datei importieren, verarbeitet die App die Datei, die Sie über die Android-Dateiauswahl oder das Teilen-Menü auswählen.</td></tr>
+<tr><td>Abrechnung und Netzwerk</td><td>Die für die Prüfung und Wiederherstellung von Google-Play-In-App-Käufen erforderlichen Abrechnungs- und grundlegenden Netzwerkberechtigungen werden über die Abrechnungsbibliothek verwendet.</td></tr>
+</table>
+
+<h2>5. Backup, Wiederherstellung, Export und Import</h2>
+<p>JSON-Backup und -Wiederherstellung, Excel-Export (.xlsx) und CSV-Import aus anderen Trainings-Apps laufen nur, wenn Sie sie selbst starten.</p>
+<p>Erzeugte Dateien werden nur an den Ort oder die App übergeben, die Sie über das Android-Teilen-Menü oder die Dateispeicherung wählen. Wie sie danach gespeichert oder gesendet werden, bestimmen Sie. Beim Import eines Backups oder einer CSV-Datei wird die Datei nur auf Ihrem Gerät gelesen.</p>
+
+<h2>6. In-App-Käufe (Google Play Billing)</h2>
+<p>Die lebenslange Freischaltung von LoadStack Pro ist ein einmaliger In-App-Kauf, kein Abonnement. Es gibt keine kostenlose Testphase.</p>
+<p>Käufe werden ausschließlich über Google Play Billing abgewickelt. Der Entwickler erhebt oder speichert keine Zahlungskarten- oder Rechnungskonto-Daten.</p>
+<p>Die App kommuniziert mit Abrechnungsdiensten, um Käufe zu prüfen und wiederherzustellen. Dabei können Kaufinformationen und eine anonyme Kennung pro App-Installation, die zur Bestätigung des Kaufstatus nötig sind, von den Abrechnungsdienstleistern (Google Play und dem Kaufverwaltungsdienst) verarbeitet werden. Trainingsprotokolle und andere von Ihnen eingegebene Daten sind nicht Teil dieses Vorgangs. Informationen, die Google Play bei der App-Verteilung und Abrechnung verarbeitet, unterliegen der <a href="https://policies.google.com/privacy" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+
+<h2>7. Datensicherheit bei Google Play</h2>
+<p>Der Entwickler erhebt über die App weder Ihre Trainingsprotokolle noch personenbezogene Daten und gibt sie nicht an Dritte weiter. Kaufverlaufsinformationen, die zur Prüfung von Käufen verarbeitet werden können, werden gemäß den Google-Play-Regeln zur Datensicherheit im Abschnitt Datensicherheit des Stores angegeben. Wenn Sie eine Backup-Datei mit einer anderen App teilen, erfolgt diese Übermittlung auf Ihre eigene Veranlassung.</p>
+
+<h2>8. Datenschutz von Kindern</h2>
+<p>Die App richtet sich nicht an Kinder. Da sie von niemandem personenbezogene Daten erhebt, erhebt sie auch keine personenbezogenen Daten von Kindern.</p>
+
+<h2>9. Aufbewahrung und Löschung von Daten</h2>
+<p>Alle Trainingsdaten bleiben auf Ihrem Gerät. Sie können Einträge und Routinen in der App bearbeiten oder löschen oder die App deinstallieren, um die lokalen Daten zu entfernen. Der Entwickler hält keine gesonderte Kopie Ihrer Daten.</p>
+
+<h2>10. Änderungen dieser Erklärung</h2>
+<p>Wenn sich diese Erklärung ändert, werden der aktualisierte Text und das Datum der letzten Aktualisierung auf dieser Seite veröffentlicht.</p>
+
+<h2>11. Kontakt</h2>
+<p>Bei Fragen zu dieser Datenschutzerklärung wenden Sie sich bitte an:</p>
+<ul>
+<li>Entwickler: TUKTAK STUDIO</li>
+<li>E-Mail: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+</ul>
+</article>
+
+<article lang="pt" id="doc-pt" hidden>
+<h1>Política de Privacidade do LoadStack</h1>
+<p class="meta">Última atualização: 30 de dezembro de 2026 · Desenvolvedor: TUKTAK STUDIO · Pacote: <code>com.tuktakstudio.loadstack</code></p>
+<div class="summary">
+<strong>Resumo</strong>
+<ul>
+<li>O LoadStack não exige cadastro nem login, e o desenvolvedor não coleta informações pessoais.</li>
+<li>Registros de treino, rotinas, exercícios personalizados e medidas corporais ficam armazenados somente no seu dispositivo. Eles não são enviados a um servidor do desenvolvedor, a menos que você mesmo os exporte ou faça backup. O aplicativo funciona offline.</li>
+<li>O aplicativo não contém SDKs de anúncios nem ferramentas de análise ou rastreamento. O Google Play processa a compra única vitalícia do LoadStack Pro.</li>
+</ul>
+</div>
+
+<h2>1. Escopo</h2>
+<p>Esta política se aplica ao aplicativo Android LoadStack (o “Aplicativo”) fornecido pela TUKTAK STUDIO (o “Desenvolvedor”) por meio do Google Play.</p>
+
+<h2>2. Armazenamento local no dispositivo</h2>
+<p>Os registros de treino (exercícios, séries, carga, repetições, notas etc.), rotinas, exercícios personalizados, medidas corporais e configurações do aplicativo que você informa ficam armazenados somente no armazenamento local do Aplicativo no seu dispositivo. O Aplicativo funciona offline e trata os dados de treino no dispositivo, sem servidor do desenvolvedor.</p>
+<p>O Desenvolvedor não opera servidores que armazenem ou processem dados de usuários. O Aplicativo não exige criação de conta nem login e não coleta informações pessoais como nome, e-mail ou número de telefone.</p>
+<p>Os dados de treino só saem do dispositivo quando você mesmo os exporta ou faz backup. Fora isso, eles não são enviados ao Desenvolvedor nem a servidores de terceiros.</p>
+<p>Desinstalar o Aplicativo também apaga os dados salvos no dispositivo. Se precisar manter os dados, exporte antes um backup JSON.</p>
+
+<h2>3. Sem anúncios e sem rastreamento</h2>
+<p>O Aplicativo não contém SDKs de anúncios e não usa ferramentas de análise ou rastreamento.</p>
+
+<h2>4. Permissões e tratamento no dispositivo</h2>
+<table>
+<tr><th>Item</th><th>Como é tratado</th></tr>
+<tr><td>Notificações <code>POST_NOTIFICATIONS</code></td><td>Usadas somente para avisar quando o timer de descanso entre as séries termina. As notificações são agendadas e exibidas no dispositivo, sem servidor de push externo.</td></tr>
+<tr><td>Alarmes exatos <code>SCHEDULE_EXACT_ALARM</code> · Alarmes e lembretes</td><td>Usados somente para que o aviso do timer de descanso dispare no horário certo enquanto o Aplicativo está em segundo plano. Essa permissão não coleta nem envia nenhum dado.</td></tr>
+<tr><td>Vibração</td><td>Usada para retorno tátil ao concluir uma série e ao usar os controles.</td></tr>
+<tr><td>Seleção e compartilhamento de arquivos</td><td>Somente quando você exporta ou importa um backup, ou importa um arquivo CSV, o Aplicativo trata o arquivo que você escolhe pelo seletor de arquivos ou pela folha de compartilhamento do sistema Android.</td></tr>
+<tr><td>Cobrança e rede</td><td>As permissões de cobrança e de rede básicas necessárias para verificar e restaurar compras no aplicativo do Google Play são usadas por meio da biblioteca de cobrança.</td></tr>
+</table>
+
+<h2>5. Backup, restauração, exportação e importação</h2>
+<p>Backup/restauração JSON, exportação para Excel (.xlsx) e importação de CSV de outros aplicativos de registro de treino só são executados quando você os inicia.</p>
+<p>Os arquivos gerados são entregues somente ao local ou aplicativo que você escolher pela folha de compartilhamento do Android ou pelo salvamento de arquivos, e você controla como eles são armazenados ou enviados depois. Ao importar um backup ou arquivo CSV, o arquivo é lido somente no seu dispositivo.</p>
+
+<h2>6. Compras no aplicativo (Google Play Billing)</h2>
+<p>O desbloqueio vitalício do LoadStack Pro é uma compra única no aplicativo, não uma assinatura. Não há teste gratuito.</p>
+<p>As compras são processadas exclusivamente pelo Google Play Billing, e o Desenvolvedor não coleta nem armazena dados do seu cartão ou da sua conta de cobrança.</p>
+<p>O Aplicativo se comunica com os serviços de cobrança para verificar e restaurar compras. Nesse processo, informações de compra e um identificador anônimo por instalação do aplicativo, necessários para confirmar o status da compra, podem ser processados pelos provedores do serviço de cobrança (Google Play e o serviço de gerenciamento de compras). Registros de treino e outros dados que você informa não fazem parte desse processo. As informações processadas pelo Google Play na distribuição do aplicativo e na cobrança são regidas pela <a href="https://policies.google.com/privacy" rel="noopener">Política de Privacidade do Google</a>.</p>
+
+<h2>7. Segurança dos dados no Google Play</h2>
+<p>O Desenvolvedor não coleta seus registros de treino nem suas informações pessoais por meio do Aplicativo e não os compartilha com terceiros. As informações de histórico de compras que possam ser processadas para verificar compras serão declaradas na seção Segurança dos dados da loja, conforme as regras de Segurança dos dados do Google Play. Se você optar por compartilhar um arquivo de backup com outro aplicativo, essa transferência ocorre por sua própria iniciativa.</p>
+
+<h2>8. Privacidade de crianças</h2>
+<p>O Aplicativo não é direcionado a crianças. Como não coleta informações pessoais de ninguém, também não coleta informações pessoais de crianças.</p>
+
+<h2>9. Retenção e exclusão de dados</h2>
+<p>Todos os dados de treino permanecem no seu dispositivo. Você pode editar ou excluir registros e rotinas no Aplicativo, ou desinstalá-lo para remover os dados locais. O Desenvolvedor não mantém uma cópia separada dos seus dados.</p>
+
+<h2>10. Alterações nesta política</h2>
+<p>Se esta política mudar, o texto atualizado e a data da última atualização serão publicados nesta página.</p>
+
+<h2>11. Contato</h2>
+<p>Em caso de dúvidas sobre esta política de privacidade, entre em contato:</p>
+<ul>
+<li>Desenvolvedor: TUKTAK STUDIO</li>
+<li>E-mail: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
 </ul>
 </article>
 
@@ -178,18 +587,68 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 </main>
 <footer>© 2026 TUKTAK STUDIO · LoadStack · com.tuktakstudio.loadstack · Tinker · Create · Flow</footer>
 <script>
+var LANGS = ['ko','en','ja','zh-TW','vi','es','de','pt'];
+var TITLES = {
+  ko: 'LoadStack 개인정보처리방침 · Privacy Policy',
+  en: 'LoadStack Privacy Policy',
+  ja: 'LoadStack プライバシーポリシー',
+  'zh-TW': 'LoadStack 隱私權政策',
+  vi: 'Chính sách quyền riêng tư của LoadStack',
+  es: 'Política de privacidad de LoadStack',
+  de: 'Datenschutzerklärung für LoadStack',
+  pt: 'Política de Privacidade do LoadStack'
+};
+function normalizeLang(raw){
+  if (!raw) return null;
+  var s = String(raw).trim().replace('_','-');
+  var lower = s.toLowerCase();
+  if (lower === 'zh-tw' || lower === 'zh-hant' || lower.indexOf('zh-tw') === 0 || lower.indexOf('zh-hant') === 0 || lower === 'zh-hk' || lower === 'zh-mo') return 'zh-TW';
+  for (var i = 0; i < LANGS.length; i++) {
+    if (LANGS[i].toLowerCase() === lower) return LANGS[i];
+    if (LANGS[i] !== 'zh-TW' && lower.indexOf(LANGS[i].toLowerCase() + '-') === 0) return LANGS[i];
+  }
+  return null;
+}
+function detectLang(){
+  var q = normalizeLang(new URLSearchParams(location.search).get('lang'));
+  if (q) return q;
+  var h = normalizeLang((location.hash || '').replace('#',''));
+  if (h) return h;
+  var nav = (navigator.language || navigator.userLanguage || 'ko');
+  var matched = normalizeLang(nav);
+  if (matched) return matched;
+  var primary = String(nav).toLowerCase().split('-')[0];
+  matched = normalizeLang(primary);
+  if (matched) return matched;
+  return primary === 'ko' ? 'ko' : 'en';
+}
 function setLang(l){
-  document.getElementById('doc-ko').hidden = l !== 'ko';
-  document.getElementById('doc-en').hidden = l !== 'en';
-  document.getElementById('btn-ko').setAttribute('aria-pressed', l === 'ko');
-  document.getElementById('btn-en').setAttribute('aria-pressed', l === 'en');
-  document.documentElement.lang = l;
+  var lang = normalizeLang(l) || 'ko';
+  for (var i = 0; i < LANGS.length; i++) {
+    var code = LANGS[i];
+    var doc = document.getElementById('doc-' + code);
+    var btn = document.getElementById('btn-' + code);
+    if (doc) doc.hidden = code !== lang;
+    if (btn) btn.setAttribute('aria-pressed', String(code === lang));
+  }
+  document.documentElement.lang = lang;
+  if (TITLES[lang]) document.title = TITLES[lang];
+  try { localStorage.setItem('loadstack_policy_lang', lang); } catch(e){}
+  if (history.replaceState) {
+    try {
+      var url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url.pathname + url.search);
+    } catch(e){}
+  }
 }
 (function(){
-  var q = new URLSearchParams(location.search).get('lang');
-  var l = q || ((navigator.language || 'ko').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
-  setLang(l === 'en' ? 'en' : 'ko');
+  var stored = null;
+  try { stored = normalizeLang(localStorage.getItem('loadstack_policy_lang')); } catch(e){}
+  var q = normalizeLang(new URLSearchParams(location.search).get('lang'));
+  var h = normalizeLang((location.hash || '').replace('#',''));
+  setLang(q || h || stored || detectLang());
 })();
-<\/script>
+</script>
 </body>
 </html>
